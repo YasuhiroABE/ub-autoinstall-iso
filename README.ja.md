@@ -33,7 +33,9 @@
 
 導入したいバージョンのタグをチェックアウトします。最新版を利用する場合は不要です。
 
-    $ git checkout refs/tags/26.04 -b my_26.04
+    $ git clone https://github.com/YasuhiroABE/ub-autoinstall-iso.git
+    $ cd ub-autoinstall-iso/
+    $ git checkout refs/tags/26.04.1 -b my_26.04.1
 
 ISOイメージをダウンロードと初期ファイルの配置のため、次の作業は1回だけ実行します。
 

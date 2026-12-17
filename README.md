@@ -31,7 +31,9 @@ Install the required packages.
 
 Checkout the target tag which you would like to install.
 
-    $ git checkout refs/tags/26.04 -b my_26.04
+    $ git clone https://github.com/YasuhiroABE/ub-autoinstall-iso.git
+    $ cd ub-autoinstall-iso/
+    $ git checkout refs/tags/26.04.1 -b my_26.04.1
 
 To download the ISO image and populate the initial files, the following tasks are performed only once.
 
