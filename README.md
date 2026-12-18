@@ -49,6 +49,25 @@ The geniso task might be failed due to the locale, so it is safe to specify LANG
 
 If you want to specify a LANG other than "C", change the GENISO_LANG value in the Makefile.
 
+Writing ISO image to USB memory
+===============================
+
+You can write the generated ISO file to a USB flash drive with the dd command.
+Connect the drive and check its device name with the `lsblk` command.
+
+    $ lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS
+
+**Warning:** All data on the device specified by `of=` will be erased. Check the size and model name carefully so that you do not specify your system disk by mistake.
+
+If any partition on the drive is mounted, unmount it first, for example with `sudo umount /dev/sdX1`.
+In the following command, replace `YYYYmmdd.HHMMSS` and `/dev/sdX` with the actual names. Specify the whole device, not a partition such as `/dev/sdX1`.
+
+    $ sudo dd if=ubuntu-custom-autoinstaller.YYYYmmdd.HHMMSS.iso of=/dev/sdX bs=8M status=progress conv=fsync
+
+Because `conv=fsync` is specified, dd does not exit until the data has been written to the drive. Even if the progress display seems to stop, wait for the prompt to return.
+
+When the command finishes successfully, remove the drive and boot the target PC from it.
+
 config/user-data file
 ---------------------
 
